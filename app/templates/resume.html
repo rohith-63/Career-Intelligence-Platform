@@ -1,0 +1,42 @@
+{% extends "base.html" %} {% block content %}
+<h1>AI Resume Analyzer</h1>
+<form method="post">
+  <label
+    >Paste your resume text<textarea name="resume_text" rows="8" required>
+{{ resume_text }}</textarea
+    >
+  </label>
+  <label
+    >Paste the job description<textarea
+      name="job_description"
+      rows="8"
+      required
+    >
+{{ job_description }}</textarea
+    >
+  </label>
+  <button type="submit">Analyze</button>
+</form>
+{% if result %}
+<div class="result-box">
+  <h2>Match Score: {{ result.match_score }}%</h2>
+  <p>
+    <strong>Keyword coverage:</strong> {{ result.keyword_score }}% |
+    <strong>Action verbs found:</strong> {{ result.action_verbs_found }}
+  </p>
+  <p>
+    <strong>Matched keywords:</strong> {{ result.matched_keywords|join(", ") or
+    "none" }}
+  </p>
+  <p>
+    <strong>Missing keywords:</strong> {{ result.missing_keywords|join(", ") or
+    "none" }}
+  </p>
+  <h3>Tips</h3>
+  <ul>
+    {% for t in result.tips %}
+    <li>{{ t }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %} {% endblock %}

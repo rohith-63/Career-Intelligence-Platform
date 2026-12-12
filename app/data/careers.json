@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Software Engineer",
+    "skills": ["python", "javascript", "sql", "git"],
+    "interests": ["coding", "technology", "problem solving"]
+  },
+  {
+    "title": "Data Scientist",
+    "skills": ["python", "statistics", "sql", "machine learning"],
+    "interests": ["data", "math", "analytics"]
+  },
+  {
+    "title": "Web Developer",
+    "skills": ["html", "css", "javascript", "react"],
+    "interests": ["design", "technology", "coding"]
+  },
+  {
+    "title": "AI/ML Engineer",
+    "skills": ["python", "machine learning", "deep learning", "statistics"],
+    "interests": ["ai", "data", "research"]
+  },
+  {
+    "title": "Business Analyst",
+    "skills": ["excel", "sql", "communication", "analytics"],
+    "interests": ["business", "data", "strategy"]
+  },
+  {
+    "title": "Digital Marketing Specialist",
+    "skills": ["seo", "content writing", "communication", "analytics"],
+    "interests": ["marketing", "creativity", "media"]
+  },
+  {
+    "title": "UI/UX Designer",
+    "skills": ["figma", "design", "prototyping", "user research"],
+    "interests": ["design", "creativity", "psychology"]
+  },
+  {
+    "title": "Cybersecurity Analyst",
+    "skills": ["networking", "linux", "security", "python"],
+    "interests": ["security", "technology", "problem solving"]
+  }
+]

@@ -1,0 +1,41 @@
+{% extends "base.html" %} {% block content %}
+
+<h1>Personalized Learning Path</h1>
+<form method="post">
+  <label
+    >Career goal (e.g. "python", "machine learning", "web development", "sql",
+    "data science") <input type="text" name="goal" value="{{ goal }}" required
+  /></label>
+  <label
+    >Hours available per week
+    <input type="number" name="hours" min="1" max="40" value="8" required
+  /></label>
+  <button type="submit">Generate Path</button>
+</form>
+{% if path %}
+<div class="result-box">
+  <h2>
+    Path: {{ path.skill|capitalize }}{% if path.total_weeks %} — {{
+    path.total_weeks }} weeks{% endif %}
+  </h2>
+  {% if path.message %}
+  <p>{{ path.message }}</p>
+  {% endif %}
+  <table>
+    <tr>
+      <th>Week</th>
+      <th>Topic</th>
+      <th>Target Hours</th>
+      <th>Milestone</th>
+    </tr>
+    {% for s in path.steps %}
+    <tr>
+      <td>{{ s.week }}</td>
+      <td>{{ s.topic }}</td>
+      <td>{{ s.target_hours }}</td>
+      <td>{{ s.milestone }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %} {% endblock %}

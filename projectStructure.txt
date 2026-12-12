@@ -1,0 +1,41 @@
+career-intelligence-platform/
+├── README.md
+├── requirements.txt
+├── .env.example
+├── run.py
+├── app/
+│   ├── __init__.py            # App factory + routes registration
+│   ├── config.py
+│   ├── models.py              # SQLite storage (student records)
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── main.py            # Home page
+│   │   ├── admission.py       # Feature 1: AI Admission Assistant
+│   │   ├── performance.py     # Feature 2: Student Performance Prediction
+│   │   ├── career.py          # Feature 3: Career Recommendation Engine
+│   │   ├── management.py      # Feature 4: Smart Student Management
+│   │   ├── resume.py          # Feature 5: AI Resume Analyzer
+│   │   ├── learning.py        # Feature 6: Personalized Learning Path
+│   │   └── interview.py       # Feature 7: AI Interview Preparation
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── admission_ai.py
+│   │   ├── performance_ai.py
+│   │   ├── career_ai.py
+│   │   ├── resume_ai.py
+│   │   ├── learning_ai.py
+│   │   └── interview_ai.py
+│   ├── data/
+│   │   ├── careers.json
+│   │   └── interview_questions.json
+│   └── templates/
+│       ├── base.html
+│       ├── index.html
+│       ├── admission.html
+│       ├── performance.html
+│       ├── career.html
+│       ├── management.html
+│       ├── resume.html
+│       ├── learning.html
+│       └── interview.html
+└── static/css/style.css

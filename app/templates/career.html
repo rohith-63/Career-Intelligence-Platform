@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Career Recommendation Engine</h1>
+<form method="post">
+  <p><strong>Select your skills:</strong></p>
+  <div class="checkbox-grid">
+    {% for s in skill_options %}
+    <label><input type="checkbox" name="skills" value="{{ s }}" {{ 'checked' if s in skills }}> {{ s|capitalize }}</label>
+    {% endfor %}
+  </div>
+  <label>Interests (comma-separated, e.g. coding, design) <input type="text" name="interests" value="{{ interests_raw }}"></label>
+  <button type="submit">Get Recommendations</button>
+</form>
+{% if results %}
+<h2>Top 3 Matches</h2>
+{% for r in results %}
+<div class="result-box">
+  <h3>{{ loop.index }}. {{ r.title }} — {{ r.score }}% match</h3>
+  <p><strong>Matched skills:</strong> {{ r.matched_skills|join(", ") or "none" }}</p>
+  <p><strong>Skill gaps to work on:</strong> {{ r.skill_gaps|join(", ") or "none — you're ready!" }}</p>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}

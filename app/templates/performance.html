@@ -1,0 +1,50 @@
+{% extends "base.html" %} {% block content %}
+
+<h1>Student Performance Prediction</h1>
+<form method="post">
+  <label
+    >Daily study hours
+    <input
+      type="number"
+      step="0.5"
+      name="study_hours"
+      min="0"
+      max="12"
+      required
+  /></label>
+  <label
+    >Attendance %
+    <input
+      type="number"
+      step="0.1"
+      name="attendance"
+      min="0"
+      max="100"
+      required
+  /></label>
+  <label
+    >Past exam score %
+    <input
+      type="number"
+      step="0.1"
+      name="past_score"
+      min="0"
+      max="100"
+      required
+  /></label>
+  <button type="submit">Predict</button>
+</form>
+{% if result %}
+<div class="result-box">
+  <h2>
+    Predicted Score: {{ result.predicted_score }}/100 — {{ result.grade }}
+  </h2>
+  <p><strong>Risk Level:</strong> {{ result.risk_level }}</p>
+  <h3>Recommendations</h3>
+  <ul>
+    {% for t in result.tips %}
+    <li>{{ t }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %} {% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %} {% block content %}
+
+<h1>AI Interview Preparation</h1>
+{% if not questions %}
+<form method="post">
+  <label
+    >Choose category
+    <select name="category">
+      <option value="">All</option>
+      <option>teamwork</option>
+      <option>problem solving</option>
+      <option>leadership</option>
+      <option>learning</option>
+    </select>
+  </label>
+  <button type="submit">Start Practice Session</button>
+</form>
+{% else %}
+<form method="post">
+  {% for q in questions %}
+  <div class="result-box">
+    <p>
+      <strong>Q{{ loop.index }}:</strong> {{ q.question }}
+      <em>({{ q.category }})</em>
+    </p>
+    <textarea
+      name="answer_{{ loop.index0 }}"
+      rows="4"
+      placeholder="Type your answer here..."
+    ></textarea>
+  </div>
+  {% endfor %}
+  <button type="submit">Submit Answers for Evaluation</button>
+</form>
+{% endif %} {% if results %}
+<h2>Your Evaluation</h2>
+{% for r in results %}
+<div class="result-box">
+  <h3>Q: {{ r.question }} — Score: {{ r.score }}%</h3>
+  <ul>
+    {% for f in r.feedback %}
+    <li>{{ f }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+<a href="{{ url_for('interview.interview') }}"
+  ><button type="button">Practice Again</button></a
+>
+{% endif %} {% endblock %}

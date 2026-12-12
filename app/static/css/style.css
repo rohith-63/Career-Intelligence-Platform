@@ -1,0 +1,353 @@
+/* ===== Base & Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #6a11cb;
+  --primary-2: #2575fc;
+  --accent: #ff512f;
+  --accent-2: #dd2476;
+  --success: #11998e;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(106, 17, 203, 0.12);
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f4f6fb 40%, #fce4ec 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-links a {
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.5rem 1.3rem;
+  margin-left: 0.6rem;
+  text-decoration: none;
+  color: whitesmoke;
+  font-weight: 600;
+  background-color: blue;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+.nav-links a:hover {
+  background-color: white;
+  color: blue;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+nav a {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: black;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  width: 100%;
+}
+/* ===== Gradient Navbar ===== */
+.navbar {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  padding: 1rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(37, 117, 252, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.navbar .links a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.navbar .links a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ===== Hero / Headers ===== */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+h1 {
+  font-size: 2.4rem;
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--primary-2),
+    var(--accent-2)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+h2,
+h3 {
+  color: var(--text);
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+}
+
+/* ===== Gradient Cards ===== */
+.card-grid,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* gradient top border on each card */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+}
+
+/* each card gets its own gradient accent via hover */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 18px 40px rgba(37, 117, 252, 0.28);
+}
+
+.card:hover::before {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.card h3 {
+  margin: 0.6rem 0 0.4rem;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+/* ===== Gradient Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.8rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  box-shadow: 0 6px 18px rgba(106, 17, 203, 0.35);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 24px rgba(221, 36, 118, 0.4);
+  transform: translateY(-3px);
+}
+
+.btn-success {
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+  box-shadow: 0 6px 18px rgba(17, 153, 142, 0.35);
+}
+
+/* ===== Forms ===== */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin: 0.4rem 0 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition:
+    border 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-2);
+  box-shadow: 0 0 0 4px rgba(37, 117, 252, 0.15);
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* ===== Flash messages ===== */
+.flash {
+  padding: 0.9rem 1.3rem;
+  border-radius: 10px;
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.flash.success {
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+}
+.flash.error,
+.flash.danger {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+}
+.flash.info {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+}
+
+/* ===== Tables ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+thead th {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: #fff;
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+}
+
+tbody td {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid #f0f0f5;
+}
+tbody tr:hover {
+  background: linear-gradient(90deg, #f5f3ff, #eff6ff);
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-light);
+  background: linear-gradient(
+    90deg,
+    rgba(106, 17, 203, 0.08),
+    rgba(37, 117, 252, 0.08)
+  );
+  margin-top: 3rem;
+}
+
+/* ===== Top Navbar Buttons ===== */
+.navbar .links a,
+.navbar .btn,
+.navbar .btn-nav {
+  display: inline-block;
+  padding: 0.5rem 1.3rem;
+  margin-left: 0.6rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.15); /* glass style by default */
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(6px);
+  transition: all 0.3s ease;
+}
+
+/* Main action buttons get full gradients */
+.navbar .btn-primary,
+.navbar .links a.active {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  border: none;
+  box-shadow: 0 4px 14px rgba(221, 36, 118, 0.4);
+}
+
+/* Logout / danger style */
+.navbar .btn-danger {
+  background: linear-gradient(90deg, #eb3349, #f45c43);
+  border: none;
+  box-shadow: 0 4px 14px rgba(235, 51, 73, 0.35);
+}
+
+/* Hover effects — lift + glow */
+.navbar .links a:hover,
+.navbar .btn:hover,
+.navbar .btn-nav:hover {
+  background: #fff; /* flips to white */
+  color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  border-color: #fff;
+}
+
+/* Keep gradient buttons white-text on hover */
+.navbar .btn-primary:hover,
+.navbar .btn-danger:hover,
+.navbar .links a.active:hover {
+  color: #fff;
+  filter: brightness(1.15);
+}

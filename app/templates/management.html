@@ -1,0 +1,59 @@
+{% extends "base.html" %} {% block content %}
+
+<h1>Smart Student Management</h1>
+<h2>Add Student</h2>
+<form method="post" action="{{ url_for('management.add') }}">
+  <label>Name <input type="text" name="name" required /></label>
+  <label>Email <input type="email" name="email" required /></label>
+  <label>Course <input type="text" name="course" required /></label>
+  <label
+    >Marks %
+    <input type="number" step="0.1" name="marks" min="0" max="100" required
+  /></label>
+  <label
+    >Attendance %
+    <input
+      type="number"
+      step="0.1"
+      name="attendance"
+      min="0"
+      max="100"
+      required
+  /></label>
+  <button type="submit">Add</button>
+</form>
+<h2>All Students ({{ students|length }})</h2>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Course</th>
+    <th>Marks</th>
+    <th>Attendance</th>
+    <th>Action</th>
+  </tr>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.email }}</td>
+    <td>{{ s.course }}</td>
+    <td>{{ s.marks }}</td>
+    <td>{{ s.attendance }}</td>
+    <td>
+      <form
+        method="post"
+        action="{{ url_for('management.delete', student_id=s.id) }}"
+      >
+        <button type="submit" class="danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr>
+    <td colspan="7">No students yet.</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

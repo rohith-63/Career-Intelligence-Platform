@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block content %}
+<h1>AI-Powered Education & Career Intelligence Platform</h1>
+<p class="lead">
+  All 7 features from Problem Statement 01 — fully working, no external APIs
+  needed.
+</p>
+<div class="cards">
+  <a class="card" href="{{ url_for('admission.admission') }}"
+    >🎓
+    <h3>AI Admission Assistant</h3>
+    <p>Check course eligibility with fit scores</p></a
+  >
+  <a class="card" href="{{ url_for('performance.performance') }}"
+    >📈
+    <h3>Performance Prediction</h3>
+    <p>Predict grades & get improvement tips</p></a
+  >
+  <a class="card" href="{{ url_for('career.career') }}"
+    >🧭
+    <h3>Career Recommendation</h3>
+    <p>Top 3 careers matched to your skills</p></a
+  >
+  <a class="card" href="{{ url_for('management.index') }}"
+    >🗂️
+    <h3>Smart Student Management</h3>
+    <p>Add, view & remove student records</p></a
+  >
+  <a class="card" href="{{ url_for('resume.resume') }}"
+    >📄
+    <h3>AI Resume Analyzer</h3>
+    <p>Score your resume against any job description</p></a
+  >
+  <a class="card" href="{{ url_for('learning.learning') }}"
+    >🗺️
+    <h3>Learning Path Generator</h3>
+    <p>Week-by-week personalized study plan</p></a
+  >
+  <a class="card" href="{{ url_for('interview.interview') }}"
+    >🎤
+    <h3>Interview Prep Assistant</h3>
+    <p>Practice questions with AI scoring</p></a
+  >
+</div>
+{% endblock %}
